@@ -8,77 +8,80 @@ public class Main {
     public static void main(String[] args) {
 
 
-        boolean isHuman = false;
+        boolean isVerified = false;
 
 
-        Scanner scan = new Scanner(System.in);
-        System.out.println("Are you human? Reply \"Yes\" or \"No\"");
-        String verify = scan.nextLine().toLowerCase();
+        while (!isVerified) {
+            Scanner scan = new Scanner(System.in);
+            System.out.println("Enter the access code to continue:");
+            String verify = scan.nextLine().toLowerCase();
 
 
-
-        if (verify.equals("yes")) {
-            isHuman = true;
-        }
-
-        if (isHuman) {
-            System.out.println("You are human, continue with the prompts.");
+            if (!verify.equals("abc")) {
+                System.out.println("Incorrect access code, please try again.");
+            }
 
 
 
-            while (isHuman) {
+            if (verify.equals("abc")) {
+                isVerified = true;
+                System.out.println("Access granted, welcome to Rock,Paper, Scissors!");
 
-                String[] choices = {"rock", "paper", "scissors"};
-                Random random = new Random();
-                int index = random.nextInt(choices.length);
 
-                System.out.println("Enter \"Rock\", \"Paper\", or \"Scissors\". Or type \"Stop\" to stop.");
-                String input = scan.nextLine().toLowerCase();
+                while (isVerified) {
 
-                String consoleoutput = choices[index].substring(0, 1).toUpperCase() + choices[index].substring(1);
-                String useroutput = input.substring(0, 1).toUpperCase() + input.substring(1);
+                    String[] choices = {"rock", "paper", "scissors"};
+                    Random random = new Random();
+                    int index = random.nextInt(choices.length);
 
-                if (input.equals("stop")) {
-                    System.out.println("I had fun playing, bye for now!");
-                    isHuman = false;
+                    System.out.println("Enter \"Rock\", \"Paper\", or \"Scissors\". Or type \"Stop\" to stop.");
+                    String input = scan.nextLine().toLowerCase();
 
-                }else {
-                    if(!Arrays.asList(choices).contains(input)){
-                        System.out.println("Please write the proper input in the prompt!");
+
+                    if (input.equals("stop")) {
+                        System.out.println("I had fun playing, bye for now!");
+                        break;
 
 
 
                     } else {
-                        if (choices[index].equals(input)) {
+                        if (!Arrays.asList(choices).contains(input) || input.isBlank()) {
+                            System.out.println("Please write the proper input in the prompt!");
 
-
-
-                            System.out.println("My play = " + consoleoutput);
-                            System.out.println("Your play = " + useroutput);
-                            System.out.println("We tie!");
-
-                        } else if (choices[index].equals("paper") && input.equals("rock")
-                                || choices[index].equals("rock") && input.equals("scissors")
-                                || choices[index].equals("scissors") && input.equals("paper")) {
-
-                            System.out.println("My play = " + consoleoutput);
-                            System.out.println("Your play = " + useroutput);
-                            System.out.println("I win!");
 
                         } else {
-                            System.out.println("My play = " + consoleoutput);
-                            System.out.println("Your play = " + useroutput);
-                            System.out.println("You win!");
+
+                            String consoleoutput = choices[index].substring(0, 1).toUpperCase() + choices[index].substring(1);
+                            String useroutput = input.substring(0, 1).toUpperCase() + input.substring(1);
+
+
+                            if (choices[index].equals(input)) {
+
+                                System.out.println("My play = " + consoleoutput);
+                                System.out.println("Your play = " + useroutput);
+                                System.out.println("We tie!");
+
+                            } else if (choices[index].equals("paper") && input.equals("rock")
+                                    || choices[index].equals("rock") && input.equals("scissors")
+                                    || choices[index].equals("scissors") && input.equals("paper")) {
+
+                                System.out.println("My play = " + consoleoutput);
+                                System.out.println("Your play = " + useroutput);
+                                System.out.println("I win!");
+
+                            } else {
+                                System.out.println("My play = " + consoleoutput);
+                                System.out.println("Your play = " + useroutput);
+                                System.out.println("You win!");
+                            }
+
+
                         }
-
-
                     }
                 }
+
             }
 
-        } else {
-            System.out.println("You are not human, you will be destroyed with a raygun!!!!");
-
+            }
         }
     }
-}
