@@ -28,7 +28,7 @@ public class Main {
                 System.out.println("Access granted, welcome to Rock,Paper, Scissors!");
 
 
-                while (isVerified) {
+                while (true) {
 
                     String[] choices = {"rock", "paper", "scissors"};
                     Random random = new Random();
