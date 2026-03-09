@@ -18,14 +18,36 @@ public class Main {
 
 
             if (!verify.equals("abc")) {
-                System.out.println("Incorrect access code, please try again.");
+                System.err.println("Incorrect access code, please try again.");
             }
+
 
 
 
             if (verify.equals("abc")) {
                 isVerified = true;
-                System.out.println("Access granted, welcome to Rock,Paper, Scissors!");
+                System.out.println("Access granted, welcome to Rock, Paper, Scissors!");
+
+//                int userscore = 0;
+//                int cpuscore = 0;
+//                String scoreboard = ("YOU | ME\n");
+//
+//                System.out.println("Would you like to keep score? Reply \"Yes\", then select the options. Otherwies, reply \"No\".");
+//                String keepscore = scan.nextLine().toLowerCase();
+//                if (keepscore.equals("yes")) {
+//                    System.out.println("Please specify if you'd like an infinite score, or a specific one\nReply inf for an infinite score, or custom for a custom score.");
+//                    String scoretype = scan.nextLine().toLowerCase();
+//
+//                    if (scoretype.equals("custom")) {
+//                        System.out.println("Please reply with the score you'd like to play until.");
+//                        int customscore = scan.nextInt();
+//                        System.out.println("Perfect, we will play until " + customscore + ". Good luck!");
+//                    } else if (scoretype.equals("inf")) {
+//                        System.out.println("We will play for infinity. Good luck!");
+//                    }
+//
+//                }
+
 
 
                 while (true) {
@@ -33,6 +55,10 @@ public class Main {
                     String[] choices = {"rock", "paper", "scissors"};
                     Random random = new Random();
                     int index = random.nextInt(choices.length);
+
+
+
+
 
                     System.out.println("Enter \"Rock\", \"Paper\", or \"Scissors\". Or type \"Stop\" to stop.");
                     String input = scan.nextLine().toLowerCase();
@@ -45,8 +71,15 @@ public class Main {
 
 
                     } else {
+
+
+
+
+
+
                         if (!Arrays.asList(choices).contains(input) || input.isBlank()) {
-                            System.out.println("Please write the proper input in the prompt!");
+                            System.err.println("Please write the proper input in the prompt!");
+
 
 
                         } else {
