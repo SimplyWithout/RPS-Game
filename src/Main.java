@@ -7,12 +7,12 @@ public class Main {
 
     public static void main(String[] args) {
 
-
+        Scanner scan = new Scanner(System.in);
         boolean isVerified = false;
 
 
         while (!isVerified) {
-            Scanner scan = new Scanner(System.in);
+
             System.out.println("Enter the access code to continue:");
             String verify = scan.nextLine().toLowerCase();
 
@@ -28,29 +28,33 @@ public class Main {
                 isVerified = true;
                 System.out.println("Access granted, welcome to Rock, Paper, Scissors!");
 
-//                int userscore = 0;
-//                int cpuscore = 0;
-//                String scoreboard = ("YOU | ME\n");
-//
-//                System.out.println("Would you like to keep score? Reply \"Yes\", then select the options. Otherwies, reply \"No\".");
-//                String keepscore = scan.nextLine().toLowerCase();
-//                if (keepscore.equals("yes")) {
-//                    System.out.println("Please specify if you'd like an infinite score, or a specific one\nReply inf for an infinite score, or custom for a custom score.");
-//                    String scoretype = scan.nextLine().toLowerCase();
-//
-//                    if (scoretype.equals("custom")) {
-//                        System.out.println("Please reply with the score you'd like to play until.");
-//                        int customscore = scan.nextInt();
-//                        System.out.println("Perfect, we will play until " + customscore + ". Good luck!");
-//                    } else if (scoretype.equals("inf")) {
-//                        System.out.println("We will play for infinity. Good luck!");
-//                    }
-//
-//                }
 
 
 
+                System.out.println("Would you like to keep score? Reply \"Yes\", then select the options. Otherwise, reply \"No\".");
+                String keepscore = scan.nextLine().toLowerCase();
+                if (keepscore.equals("yes")) {
+                    System.out.println("Please specify if you'd like an infinite score, or a specific one\nReply \"inf\" for an infinite score, or \"custom\" for a custom score.");
+                    String scoretype = scan.nextLine().toLowerCase();
+
+                    if (scoretype.equals("custom")) {
+                        System.out.println("Please reply with the score you'd like to play until.");
+                        int customscore = scan.nextInt();
+                        scan.nextLine();
+                        System.out.println("Perfect, we will play until " + customscore + ". Good luck!");
+
+                    } else if (scoretype.equals("inf")) {
+                        System.out.println("We will play for infinity. Good luck!");
+                    }
+
+                }
+
+
+                int userscore = 0;
+                int cpuscore = 0;
                 while (true) {
+
+
 
                     String[] choices = {"rock", "paper", "scissors"};
                     Random random = new Random();
@@ -66,6 +70,7 @@ public class Main {
 
                     if (input.equals("stop")) {
                         System.out.println("I had fun playing, bye for now!");
+                        scan.close();
                         break;
 
 
@@ -88,11 +93,16 @@ public class Main {
                             String useroutput = input.substring(0, 1).toUpperCase() + input.substring(1);
 
 
+
+
+
                             if (choices[index].equals(input)) {
 
                                 System.out.println("My play = " + consoleoutput);
                                 System.out.println("Your play = " + useroutput);
                                 System.out.println("We tie!");
+                                System.out.println("YOU | CPU");
+                                System.out.println(userscore + "  |  " + cpuscore);
 
                             } else if (choices[index].equals("paper") && input.equals("rock")
                                     || choices[index].equals("rock") && input.equals("scissors")
@@ -101,11 +111,18 @@ public class Main {
                                 System.out.println("My play = " + consoleoutput);
                                 System.out.println("Your play = " + useroutput);
                                 System.out.println("I win!");
+                                cpuscore++;
+                                System.out.println("YOU | CPU");
+                                System.out.println(userscore + "  |  " + cpuscore);
 
                             } else {
                                 System.out.println("My play = " + consoleoutput);
                                 System.out.println("Your play = " + useroutput);
                                 System.out.println("You win!");
+                                userscore++;
+                                System.out.println("YOU | CPU");
+                                System.out.println(userscore + "  |  " + cpuscore);
+
                             }
 
 
