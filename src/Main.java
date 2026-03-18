@@ -1,3 +1,4 @@
+import java.sql.SQLOutput;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 import java.util.Random;
@@ -37,23 +38,28 @@ public class Main {
                 System.out.println("Would you like to play to a certain score? Reply \"Yes\", then type your desired score. Otherwise, reply \"No\".");
                 String keepscore = scan.nextLine().toLowerCase();
 
+                if (keepscore.isBlank()){
+                    System.out.println("Please reply with the proper commands");
+
+                }
 
                 if (keepscore.equals("yes")) {
 
                     while (true) {
 
                         System.out.println("Please reply with the score you'd like to play until.");
+
+                        String customscore = scan.nextLine();
                         try {
 
-                            int customscore = scan.nextInt();
-                            scan.nextLine();
-                            targetscore = customscore;
-                            System.out.println("Perfect, we will play until " + customscore + ". Good luck!");
+
+                            targetscore = Integer.parseInt(customscore);
+                            System.out.println("Perfect, we will play until " + targetscore + ". Good luck!");
                             break;
 
-                        } catch (InputMismatchException e) {
+                        } catch (NumberFormatException e) {
                             System.err.println("Invalid input.");
-                            scan.nextLine();
+
 
 
                         }
