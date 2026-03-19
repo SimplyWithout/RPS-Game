@@ -1,5 +1,3 @@
-import java.sql.SQLOutput;
-import java.util.InputMismatchException;
 import java.util.Scanner;
 import java.util.Random;
 import java.util.Arrays;
@@ -11,6 +9,8 @@ public class Main {
 
         Scanner scan = new Scanner(System.in);
         boolean isVerified = false;
+        boolean keepScore = false;
+
 
 
         while (!isVerified) {
@@ -19,33 +19,40 @@ public class Main {
             String verify = scan.nextLine().toLowerCase();
 
 
-            if (!verify.equals("abc")) {
+            if (!verify.equals("play")) {
                 System.err.println("Incorrect access code, please try again.");
             }
 
 
-            if (verify.equals("abc")) {
+            if (verify.equals("play")) {
                 isVerified = true;
                 System.out.println("Access granted, welcome to Rock, Paper, Scissors!");
+
 
 
                 int userscore = 0;
                 int cpuscore = 0;
                 int targetscore = 0;
 
+                while (!keepScore){
+
 
 
                 System.out.println("Would you like to play to a certain score? Reply \"Yes\", then type your desired score. Otherwise, reply \"No\".");
                 String keepscore = scan.nextLine().toLowerCase();
 
-                if (keepscore.isBlank()){
-                    System.out.println("Please reply with the proper commands");
+                if (keepscore.isBlank() || !keepscore.equals("yes") && !keepscore.equals("no")){
+                    System.err.println("Please reply with the proper command");
 
                 }
 
-                if (keepscore.equals("yes")) {
 
-                    while (true) {
+
+                if (keepscore.equals("yes")) {
+                    keepScore = true;
+
+
+                    while (keepScore) {
 
                         System.out.println("Please reply with the score you'd like to play until.");
 
@@ -54,7 +61,7 @@ public class Main {
 
 
                             targetscore = Integer.parseInt(customscore);
-                            System.out.println("Perfect, we will play until " + targetscore + ". Good luck!");
+                            System.out.println("Perfect, we will play until someone reaches " + targetscore + " wins. Good luck!");
                             break;
 
                         } catch (NumberFormatException e) {
@@ -64,9 +71,12 @@ public class Main {
 
                         }
                     }
-                }
+                } else if(keepscore.equals("no")){
+                    System.out.println("No target score selected, let's have fun!");
+                    break;
+                }}
 
-                while (true) {
+                while (isVerified) {
 
 
                     String[] choices = {"rock", "paper", "scissors"};
@@ -130,7 +140,7 @@ public class Main {
                                 System.out.println(" " + userscore + "  |  " + cpuscore);
 
                             }
-                            if (keepscore.equals("yes")){
+                            if (keepScore){
 
                                 if (userscore >= targetscore) {
                                     System.out.println("You reached " + targetscore + " wins first and won the game! Thanks for playing!");
